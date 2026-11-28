@@ -182,8 +182,8 @@
         ./hosts/common
         ./hosts/common/gnu-linux
         ./hosts/${hostname}
+        disko.nixosModules.disko
         sops-nix.nixosModules.sops
-        hyprland.nixosModules.default
         catppuccin.nixosModules.catppuccin
         ({ ... }: {
           nixpkgs.overlays = [
@@ -290,7 +290,6 @@
           # Add your model from this list: https://github.com/NixOS/nixos-hardware/blob/master/flake.nix
           # https://github.com/NixOS/nixos-hardware/blob/master/framework/16-inch/7040-amd
           nixos-hardware.nixosModules.framework-16-7040-amd
-          disko.nixosModules.disko
           {
             imports = [ ./hosts/bubule/disko-configuration.nix ];
           }
@@ -305,7 +304,6 @@
         hostname = "monolith";
         extraGroups = ["adbusers"];
         modules = [
-          disko.nixosModules.disko
           {
             imports = [ ./hosts/monolith/disko-configuration.nix ];
           }
