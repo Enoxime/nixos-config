@@ -1,4 +1,15 @@
-{ pkgs, hostname, ... }: {
+{ pkgs, hostname, config, username, ... }: {
+  sops.secrets."wireguard/homelab/mgmt" = {
+    mode = "0440";
+    owner = "${username}";
+    group = "${username}";
+  };
+  sops.secrets."wireguard/homelab/compass" = {
+    mode = "0440";
+    owner = "${username}";
+    group = "${username}";
+  };
+
   networking = {
     hostName = "${hostname}";
     networkmanager = {
@@ -38,6 +49,17 @@
     # };
 
     enableIPv6 = true;
+
+    wg-quick.interfaces = {
+      homelab-mgmt = {
+        autostart = false;
+        configFile = config.sops.secrets."wireguard/homelab/mgmt".path;
+      };
+      homelab-compass = {
+        autostart = false;
+        configFile = config.sops.secrets."wireguard/homelab/compass".path;
+      };
+    };
   };
 
   environment.systemPackages = with pkgs; [

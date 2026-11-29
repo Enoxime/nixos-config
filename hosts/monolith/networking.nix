@@ -1,10 +1,4 @@
-{ config, username, ... }: {
-  sops.secrets."wireguard/homelab" = {
-    mode = "0440";
-    owner = "${username}";
-    group = "${username}";
-  };
-
+_: {
   # Keep the main network from handing eno1 a global IPv6 via router
   # advertisements (pure kernel autoconf — dhcpcd/NM are not involved here).
   boot.kernel.sysctl."net.ipv6.conf.eno1.accept_ra" = 0;
@@ -28,12 +22,6 @@
     interfaces = {
       vlan50.useDHCP = true;
       eno1.useDHCP = false;
-    };
-
-    # vpn
-    wg-quick.interfaces.homelab-mgmt = {
-      autostart = false;
-      configFile = config.sops.secrets."wireguard/homelab".path;
     };
 
     bridges = {
