@@ -24,7 +24,7 @@
           IdentityFile = "~/.ssh/${username}_${hostname}";
         };
 
-        "Host ssh.bitbucket.org" = {
+        "Host bitbucket.org ssh.bitbucket.org" = {
           HostName = "ssh.bitbucket.org";
           User = "git";
           Port = 22;
