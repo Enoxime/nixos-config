@@ -99,6 +99,12 @@
       "url \"git@github.com:\"" = {
         insteadOf = "https://github.com/";
       };
+      "url \"git@ssh.bitbucket.org:\"" = {
+        insteadOf = "git@bitbucket.org:";
+      };
+      "url \"ssh://git@ssh.bitbucket.org/\"" = {
+        insteadOf = "ssh://git@bitbucket.org/";
+      };
     };
     attributes = [
       "* text=auto"

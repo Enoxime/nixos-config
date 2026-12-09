@@ -38,8 +38,6 @@
 
     # disk management + security/encrypt
     age
-    hdparm
-    nvme-cli
     smartmontools
     sops
   ];
