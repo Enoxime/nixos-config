@@ -243,7 +243,7 @@
         ./hosts/common
         ./hosts/${hostname}
         sops-nix.darwinModules.sops
-        mac-app-util.darwinModules.default
+        # mac-app-util.darwinModules.default # disabled: sbcl fails to build on this macOS
         ({ ... }: {
           nixpkgs.overlays = [
             nix-vscode-extensions.overlays.default
@@ -270,7 +270,7 @@
               };
               sharedModules = [
                 sops-nix.homeManagerModules.sops
-                mac-app-util.homeManagerModules.default
+                # mac-app-util.homeManagerModules.default # disabled: sbcl fails to build on this macOS
               ];
             };
           }
