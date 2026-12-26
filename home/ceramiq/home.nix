@@ -3,6 +3,7 @@
     ./git.nix
     ./programs.nix
     ./shell.nix
+    ./ssh.nix
     ./vscode.nix
   ];
 

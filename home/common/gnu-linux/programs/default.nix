@@ -159,6 +159,10 @@
     pciutils # lspci
     usbutils # lsusb
     parted
+
+    # disk management tools + security/encrypt
+    hdparm
+    nvme-cli
   ];
 
   services = {

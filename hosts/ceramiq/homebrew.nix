@@ -25,9 +25,5 @@ _: {
       "ghostty"
       "kitty"
     ];
-
-    brews = [
-      "minikube"
-    ];
   };
 }

@@ -1,4 +1,4 @@
-{ pkgs, config, ... }: {
+{ pkgs, ... }: {
   home.packages = with pkgs; [
     nixd
     nixpkgs-fmt
@@ -25,6 +25,7 @@
         wholroyd.jinja
         github.copilot
         github.copilot-chat
+        anthropic.claude-code
       ];
       userSettings = {
         "ansible.lightspeed.enabled" = false;
