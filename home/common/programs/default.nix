@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ pkgs, inputs, ... }: {
   imports = [
     ./devops
     ./development
@@ -40,5 +40,8 @@
     age
     smartmontools
     sops
+
+    # miscs
+    inputs.amber.packages.${pkgs.system}.default
   ];
 }

@@ -18,9 +18,8 @@ let
     meteo = "curl 'wttr.in/Montreal?0&lang=fr'";
     gitkeep = "find ''$([[ ! -z $@ ]] && echo $@ || echo \".\") -type d -empty -exec touch {}/.gitkeep \;";
     dgitkeep = "find ''$([[ ! -z $@ ]] && echo $@ || echo \".\") -name \".gitkeep\" -type f -delete";
-    testssl = "podman run -it --rm --name test_ssl drwetter/testssl.sh";
+    testssl = "podman run -it --rm --name test_ssl ghcr.io/drwetter/testssl.sh";
     tf = "tofu";
-    trf = "terraform";
     tal = "talosctl";
     to = "topf";
     urldecode = "python3 -c 'import sys, urllib.parse as ul; print(ul.unquote_plus(sys.argv[1]))'";

@@ -1,6 +1,5 @@
 { pkgs, ... }: {
   home.packages = with pkgs; [
-    amber-lang
     # bshchk
     # topf
     (callPackage ../../../../pkgs/topf.nix {})

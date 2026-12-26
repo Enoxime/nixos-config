@@ -51,9 +51,6 @@
     package = config.boot.kernelPackages.nvidiaPackages.latest;
   };
 
-  # To permit GPU pass-through for docker
-  # hardware.nvidia-container-toolkit.enable = true;
-
-  # Docker with Nvidia. See https://wiki.nixos.org/wiki/Docker#NVIDIA_Docker_Containers
-  # virtualisation.docker.daemon.settings.features.cdi = true;
+  # To permit GPU pass-through for podman
+  hardware.nvidia-container-toolkit.enable = true;
 }
