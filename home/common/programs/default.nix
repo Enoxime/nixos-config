@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ pkgs, inputs, ... }: {
   imports = [
     ./devops
     ./development
@@ -42,5 +42,8 @@
     nvme-cli
     smartmontools
     sops
+
+    # miscs
+    inputs.amber.packages.${pkgs.system}.default
   ];
 }

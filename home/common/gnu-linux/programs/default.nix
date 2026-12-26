@@ -1,6 +1,6 @@
 { pkgs, ... }: {
   imports = [
-    ./ai.nix
+    ./ai
     ./development
     ./devops
     ./games.nix

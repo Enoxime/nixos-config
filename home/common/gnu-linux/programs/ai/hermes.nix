@@ -1,5 +1,9 @@
 { config, pkgs, ... }: {
-  sops.secrets."hermes_agent/env".sopsFile = ../../../../secrets/secrets.yaml;
+  sops.secrets."hermes_agent/env" = {
+    sopsFile = ../../../../../secrets/secrets.yaml;
+    mode = "0400";
+    path = "${config.home.homeDirectory}/.hermes/.env";
+  };
 
   services.hermes-agent = {
     enable = true;
@@ -11,6 +15,20 @@
         default = "qwen3.8-27b";
         context_length = 65536;
       };
+      # model = {
+      #   provider = "anthropic";
+      #   default = "claude-opus-5.5";
+      # };
+      approvals = {
+        mode = "manual";
+        cron_mode = "deny";
+        single_query_mode = "deny";
+        unattended_mode = "deny";
+      };
+      checkpoints = {
+        enabled = true;
+        max_snapshots = 50;
+      };
       display.interface = "tui";
       webapp.enabled = false;
       terminal = {
@@ -21,7 +39,7 @@
         home_mode = "auto"; # auto | real | profile — subprocess HOME policy
       };
       agent = {
-        reasoning_effort = "xhigh"; # empty = medium. Options: none, minimal, low, medium, high, xhigh, max, ultra
+        reasoning_effort = "medium"; # empty = medium. Options: none, minimal, low, medium, high, xhigh, max, ultra
         disabled_toolsets = [
           "vision"
           "video"
@@ -84,7 +102,7 @@
         cli_multiline_shortcuts = true;  # CLI: Ctrl+J, \ + Enter, and supported Shift+Enter insert newlines (false = legacy c-j submit fallback)
         resume_display = "full";    # full (show previous messages on resume) | minimal (one-liner only)
         bell_on_complete = false; # Play terminal bell when agent finishes (great for long tasks)
-        bell_on_prompt = false;   # Play terminal bell when a blocking prompt opens (clarify, approval, sudo password, secret capture) — works over SSH
+        bell_on_prompt = true;   # Play terminal bell when a blocking prompt opens (clarify, approval, sudo password, secret capture) — works over SSH
         # Both bell flags also emit an OSC 9 desktop notification (Ghostty, iTerm2, Kitty, WezTerm raise an OS
         # notification; other terminals ignore it) and, inside Warp (TERM_PROGRAM=WarpTerminal with the CLI-agent
         # protocol advertised), a warp://cli-agent OSC 777 event (`stop` on completion, `permission_request` on
@@ -130,9 +148,15 @@
       telemetry.enabled = false;
       logging.level = "info";
       data_share.enabled = false;
+      # network = {
+      #   force_ipv4 = true;
+      # };
     };
 
-    environmentFiles = [ config.sops.secrets."hermes_agent/env".path ];
+    # environmentFiles = [
+    #   # config.sops.secrets."hermes_agent/env".path
+    #   "${config.home.homeDirectory}/.hermes/.env"
+    # ];
     # environment = {
     #   SEARXNG_URL = "";
     # };

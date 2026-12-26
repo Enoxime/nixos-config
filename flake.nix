@@ -79,7 +79,10 @@
     nixpkgs-xr.url = "github:nix-community/nixpkgs-xr";
 
     # https://amber-lang.com/
-    amber.url = "github:amber-lang/Amber";
+    # git+https with submodules=1: upstream Nix's `github` scheme downloads a
+    # tarball (no submodules) and rejects the `submodules` lock attribute that
+    # Amber declares via `inputs.self.submodules = true`.
+    amber.url = "git+https://github.com/amber-lang/Amber?submodules=1";
 
     # https://github.com/nix-community/nix-vscode-extensions
     nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
@@ -129,7 +132,6 @@
     ;
 
     basicExtraGroups = [
-      "docker"
       "podman"
       "input"
       "incus-admin"

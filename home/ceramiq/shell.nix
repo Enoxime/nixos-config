@@ -18,7 +18,7 @@ let
     meteo = "curl 'wttr.in/Montreal?0&lang=fr'";
     gitkeep = "find ''$([[ ! -z $@ ]] && echo $@ || echo \".\") -type d -empty -exec touch {}/.gitkeep \;";
     dgitkeep = "find ''$([[ ! -z $@ ]] && echo $@ || echo \".\") -name \".gitkeep\" -type f -delete";
-    testssl = "docker run -it --rm --name test_ssl drwetter/testssl.sh";
+    testssl = "docker run -it --rm --name test_ssl ghcr.io/drwetter/testssl.sh";
     tf = "tofu";
     trf = "terraform";
   };

@@ -4,6 +4,7 @@
     # firecracker # https://firecracker-microvm.github.io/
     # firectl # https://github.com/firecracker-microvm/firectl
     # flintlock # https://github.com/liquidmetal-dev/flintlock
+    passt
     podman-compose
     podman-tui
     virt-manager # https://wiki.nixos.org/wiki/Virt-manager

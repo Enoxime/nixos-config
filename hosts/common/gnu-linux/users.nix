@@ -16,6 +16,7 @@
         extraGroups = userExtraGroups;
         shell = pkgs.zsh;
         hashedPasswordFile = "/persist/home/${username}/hashedPasswordFile";
+        autoSubUidGidRange = true;
       };
     };
 
@@ -37,5 +38,6 @@
     "d /home/${username}/mnt/tempon 0750 ${username} ${username} -"
     "d /home/${username}/.local 0750 ${username} ${username} -"
     "d /home/${username}/.local/bin 0750 ${username} ${username} -"
+    "d /home/${username}/.secrets 0750 ${username} ${username} -"
   ];
 }
