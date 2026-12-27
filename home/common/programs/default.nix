@@ -42,6 +42,6 @@
     sops
 
     # miscs
-    inputs.amber.packages.${pkgs.system}.default
+    inputs.amber.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }
